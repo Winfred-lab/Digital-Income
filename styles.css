@@ -166,12 +166,12 @@ h3{font-size:22px;line-height:1.2;margin-bottom:6px}
 .gal-title{font-size:26px;margin:10px 0 16px}
 .gallery{
   columns:3 240px;
-  column-gap:16px;
+  column-gap:14px;
   margin-bottom:50px;
 }
 .shot{
   break-inside:avoid;
-  margin-bottom:45px;
+  margin-bottom:35px;
 }
 .shot button{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;cursor:zoom-in;box-shadow:var(--shadow);transition:transform .25s}
 .shot button:hover{transform:translateY(-3px)}
