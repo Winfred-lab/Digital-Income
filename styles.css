@@ -164,19 +164,6 @@ h3{font-size:22px;line-height:1.2;margin-bottom:6px}
 .stat b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(46px,6vw,64px);line-height:1;margin-bottom:8px;color:var(--accent)}
 .stat span{color:var(--muted);font-size:15px}
 .gal-title{font-size:26px;margin:10px 0 16px}
-.gallery{
-  columns:3 240px;
-  column-gap:14px;
-  margin-bottom:50px;
-}
-.shot{
-  break-inside:avoid;
-  margin-bottom:35px;
-}
-.shot button{display:block;width:100%;padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#fff;cursor:zoom-in;box-shadow:var(--shadow);transition:transform .25s}
-.shot button:hover{transform:translateY(-3px)}
-.shot img{width:100%;height:auto}
-.shot figcaption{font-size:13px;color:var(--muted);margin-top:8px;padding-inline:4px}
 
 /* lightbox */
 .lightbox{position:fixed;inset:0;z-index:100;background:rgba(26,25,21,.86);display:grid;place-items:center;padding:24px;animation:fade .25s ease both}
@@ -228,7 +215,7 @@ h3{font-size:22px;line-height:1.2;margin-bottom:6px}
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:55;padding:10px 16px;background:rgba(250,249,245,.94);backdrop-filter:blur(10px);border-top:1px solid var(--line);
   transform:translateY(110%);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
 .sticky.show{transform:none}
-.sticky .btn{max-width:520px;margin:0 auto}
+.sticky .btn{max-width:420px;margin:0 auto}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -238,5 +225,80 @@ h3{font-size:22px;line-height:1.2;margin-bottom:6px}
   .section{padding:72px 0}
   .step{flex-direction:column;gap:6px;padding:18px}
   .offer{padding:32px 20px}
-  .gallery{columns:2 150px}
+}
+
+/* ===== v2: 320px-safe buttons, swipe clips, price fit, bento screenshots ===== */
+.nav-wrap:not(:has(.nav)){display:none}
+.btn{white-space:nowrap}
+.hero h1{font-size:clamp(34px,9vw,58px)}
+@media(min-width:940px){.hero h1{font-size:clamp(46px,5vw,68px)}}
+h2{font-size:clamp(26px,5vw,46px)}
+.stat b{font-size:clamp(38px,6vw,56px)}
+.step-n{font-size:34px;flex-basis:48px}
+
+/* price: always fits inside the box */
+.offer{overflow:hidden}
+.price{flex-wrap:wrap}
+.price b{font-size:clamp(40px,13vw,64px);white-space:nowrap;max-width:100%}
+
+/* sample clips: swipe on tablets and phones */
+.clip-dots,.swipe-hint{display:none}
+@media(max-width:820px){
+  .clips{display:flex;gap:14px;position:relative;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+    scrollbar-width:none;overscroll-behavior-x:contain;margin-inline:calc(50% - 50vw);padding:6px 24px 16px;scroll-padding-inline:24px}
+  .clips::-webkit-scrollbar{display:none}
+  .clip{flex:0 0 min(74%,300px);scroll-snap-align:center}
+  .clip-frame{width:100%}
+  .clip-dots{display:flex;justify-content:center;gap:8px}
+  .clip-dots button{width:8px;height:8px;border-radius:99px;border:0;padding:0;background:#d6d2c6;cursor:pointer;transition:width .3s,background .3s}
+  .clip-dots button.on{width:22px;background:var(--accent)}
+  .swipe-hint{display:block;text-align:center;font-size:13px;color:var(--muted);margin-top:10px}
+}
+
+/* screenshots: bento. Desktop = rows where every tile has the same height, so no gaps */
+.bento{display:flex;flex-direction:column;gap:14px;margin-bottom:48px}
+.brow{display:flex;gap:14px;align-items:flex-start}
+.shot{flex:var(--r) 1 0;min-width:0;margin:0}
+.shot button{display:block;width:100%;aspect-ratio:var(--r);padding:0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#111;cursor:zoom-in;box-shadow:var(--shadow);transition:transform .25s}
+.shot button:hover{transform:translateY(-3px)}
+.shot img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,center)}
+.shot figcaption{font-size:13px;line-height:1.3;color:var(--muted);margin-top:8px;padding-inline:4px}
+
+/* phones: 2-column bento with mixed tile sizes */
+@media(max-width:640px){
+  .bento{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:calc((100vw - 50px)/2*.35);gap:10px;margin-bottom:36px}
+  .brow{display:contents}
+  .shot{display:flex;flex-direction:column;grid-column:span 1;grid-row:span 4;order:var(--o,0)}
+  .shot button{flex:1;min-height:0;aspect-ratio:auto}
+  .shot figcaption{flex:0 0 28px;height:28px;margin-top:6px;padding-inline:2px;font-size:11px;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+  .shot[data-k=m1]{grid-column:span 2;grid-row:span 6;--o:1}
+  .shot[data-k=yt1]{grid-row:span 4;--o:2}
+  .shot[data-k=tt]{grid-row:span 4;--o:3}
+  .shot[data-k=yt2]{grid-column:span 2;grid-row:span 4;--o:4}
+  .shot[data-k=sm]{grid-column:span 2;grid-row:span 3;--o:5}
+  .shot[data-k=m2]{grid-column:span 2;grid-row:span 3;--o:6}
+  .shot[data-k=fb]{grid-row:span 2;--o:1}
+  .shot[data-k=ig]{grid-row:span 2;--o:2}
+  .shot[data-k=sales]{grid-column:span 2;grid-row:span 3;--o:3}
+}
+
+/* phones: buttons stay on one line */
+@media(max-width:520px){
+  .cta-row .btn{width:100%}
+  .btn-lg{font-size:clamp(13.5px,4.2vw,16px);padding:14px 14px 14px 20px;gap:8px}
+  .btn-lg:not(:has(.arrow)){padding:14px 18px}
+  .btn-ghost.btn-lg{padding-right:20px}
+  .arrow{width:26px;height:26px;font-size:14px}
+  .price-tag{padding:1px 8px}
+  .price{flex-direction:column;align-items:center;gap:0}
+  .stats{margin:22px 0 40px}
+  .offer{padding:30px 16px}
+  .sticky{padding:10px 12px}
+}
+@media(max-width:360px){
+  .wrap{width:calc(100% - 32px)}
+  .btn-lg{font-size:13.5px;padding:13px 12px 13px 16px;gap:6px}
+  .btn-block.btn-lg{font-size:13px}
+  .arrow{width:24px;height:24px}
+  .offer{padding:26px 14px}
 }

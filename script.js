@@ -22,6 +22,18 @@
   /* ---------- price + CTA wiring ---------- */
   $$(".js-price").forEach(function (el) { el.textContent = C.PRICE || ""; if (!C.PRICE) el.style.display = "none"; });
   $$(".js-price-big").forEach(function (el) { el.textContent = C.PRICE || ""; });
+
+  /* shrink the big price until it fits inside its box (any currency or length) */
+  function fitPrice() {
+    $$(".price b").forEach(function (b) {
+      b.style.fontSize = "";
+      var box = b.parentNode, fs = parseFloat(getComputedStyle(b).fontSize);
+      while (b.scrollWidth > box.clientWidth - 8 && fs > 22) { fs -= 2; b.style.fontSize = fs + "px"; }
+    });
+  }
+  fitPrice();
+  window.addEventListener("resize", fitPrice);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitPrice);
   var url = C.AFFILIATE_URL || "#";
   $$(".js-cta").forEach(function (a) {
     a.setAttribute("href", url);
@@ -51,7 +63,7 @@
   var nav = $("#nav"), sticky = $("#sticky"), hero = $(".hero"), offer = $("#offer");
   function onScroll() {
     var y = window.scrollY;
-    nav.classList.toggle("stuck", y > 20);
+    if (nav) nav.classList.toggle("stuck", y > 20);
     var pastHero = hero && y > hero.offsetHeight * 0.7;
     var atOffer = offer && offer.getBoundingClientRect().top < window.innerHeight && offer.getBoundingClientRect().bottom > 0;
     sticky.classList.toggle("show", !!pastHero && !atOffer);
@@ -195,6 +207,28 @@
     v.addEventListener("click", toggle);
     btn.addEventListener("click", function (e) { e.stopPropagation(); toggle(); });
   });
+
+  /* ---------- sample clips: swipe dots (phones) ---------- */
+  var clipsEl = $(".clips"), dotsEl = $("#clipDots");
+  if (clipsEl && dotsEl) {
+    var clipEls = $$(".clip", clipsEl);
+    clipEls.forEach(function (c, i) {
+      var d = document.createElement("button"); d.type = "button"; d.setAttribute("aria-label", "Show clip " + (i + 1));
+      d.addEventListener("click", function () {
+        clipsEl.scrollTo({ left: c.offsetLeft - (clipsEl.clientWidth - c.offsetWidth) / 2, behavior: reduce ? "auto" : "smooth" });
+      });
+      dotsEl.appendChild(d);
+    });
+    var dotBtns = $$("button", dotsEl);
+    var syncDots = function () {
+      var mid = clipsEl.scrollLeft + clipsEl.clientWidth / 2, best = 0, bd = 1e9;
+      clipEls.forEach(function (c, i) { var dd = Math.abs(c.offsetLeft + c.offsetWidth / 2 - mid); if (dd < bd) { bd = dd; best = i; } });
+      dotBtns.forEach(function (b, i) { b.classList.toggle("on", i === best); });
+    };
+    clipsEl.addEventListener("scroll", syncDots, { passive: true });
+    window.addEventListener("resize", syncDots);
+    syncDots();
+  }
 
   /* ---------- compare toggle ---------- */
   var cmp = {

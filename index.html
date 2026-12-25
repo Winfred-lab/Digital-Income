@@ -10,7 +10,7 @@
 <meta property="og:description" content="One idea in. A full AI drama out. A skill you add to Claude.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
 
 <!-- ======================= EDIT THIS BLOCK ======================= -->
@@ -144,6 +144,8 @@
         <figcaption><b>Realistic series drama</b><span>Episode-style with a recap</span></figcaption>
       </figure>
     </div>
+    <div class="clip-dots" id="clipDots"></div>
+    <p class="swipe-hint">Swipe to see more clips &rarr;</p>
     <!-- <p class="fine reveal">Clips are the creator's own samples. Your results depend on your idea, your tools and your editing.</p> -->
   </div>
 </section>
@@ -193,21 +195,27 @@
     <p class="eyebrow reveal">real screenshots, no edits</p>
     <h2 class="reveal">The result</h2>
 
-    <div class="gallery">
-      <figure class="shot reveal"><button type="button" data-cap="The creator's Facebook analytics, last 7 days"><img src="media/proof/creator-facebook.jpg" alt="Creator's Facebook analytics screenshot" loading="lazy"></button><figcaption>Facebook analytics, 7 days</figcaption></figure>
-      <figure class="shot reveal"><button type="button" data-cap="The creator's Instagram summary, last 30 days"><img src="media/proof/creator-instagram.jpg" alt="Creator's Instagram summary screenshot" loading="lazy"></button><figcaption>Instagram summary, 30 days</figcaption></figure>
-      <figure class="shot reveal"><button type="button" data-cap="The creator's Nestuge sales screen, Dec 3 to 11, 2026"><img src="media/proof/creator-sales.jpg" alt="Creator's Nestuge sales screenshot" loading="lazy"></button><figcaption>Nestuge sales, Dec 3 to 11</figcaption></figure>
+    <div class="bento">
+      <div class="brow">
+        <figure class="shot reveal" data-k="fb" style="--r:1.5;--pos:50% 0%"><button type="button" data-cap="The creator's Facebook analytics, last 7 days"><img src="media/proof/creator-facebook.jpg" alt="Creator's Facebook analytics screenshot" loading="lazy"></button><figcaption>Facebook analytics, 7 days</figcaption></figure>
+        <figure class="shot reveal" data-k="ig" style="--r:1.469;--pos:50% 50%"><button type="button" data-cap="The creator's Instagram summary, last 30 days"><img src="media/proof/creator-instagram.jpg" alt="Creator's Instagram summary screenshot" loading="lazy"></button><figcaption>Instagram summary, 30 days</figcaption></figure>
+        <figure class="shot reveal" data-k="sales" style="--r:2.087;--pos:50% 50%"><button type="button" data-cap="The creator's Nestuge sales screen, Dec 3 to 11, 2026"><img src="media/proof/creator-sales.jpg" alt="Creator's Nestuge sales screenshot" loading="lazy"></button><figcaption>Nestuge sales, Dec 3 to 11</figcaption></figure>
+      </div>
     </div>
 
     <p class="eyebrow">Testimonial</p>
     <h2 class="reveal">What my students are <em>saying</em></h2>
-    <div class="gallery">
-      <figure class="shot reveal"><button type="button" data-cap="A student's first-week message. She says she bought the creator's micro drama course as well as the Claude skill."><img src="media/proof/student-message-1.jpg" alt="Student's WhatsApp message about her first week" loading="lazy"></button><figcaption>A student's first-week message</figcaption></figure>
-      <figure class="shot reveal"><button type="button" data-cap="A student's YouTube earnings screen, shared by the creator"><img src="media/proof/student-youtube-2.jpg" alt="Student's YouTube earnings screenshot" loading="lazy"></button><figcaption>YouTube earnings screen</figcaption></figure>
-      <figure class="shot reveal"><button type="button" data-cap="A student's YouTube earnings screen, shared by the creator"><img src="media/proof/student-youtube-1.jpg" alt="Another student YouTube earnings screenshot" loading="lazy"></button><figcaption>YouTube earnings screen</figcaption></figure>
-      <figure class="shot reveal"><button type="button" data-cap="A student's YouTube earnings screen, shared by the creator"><img src="media/proof/student-msg.jpg" alt="Another student YouTube earnings screenshot" loading="lazy"></button><figcaption>A message from another of my Student</figcaption></figure>
-      <figure class="shot reveal"><button type="button" data-cap="TikTok analytics for one student video, shared by the creator"><img src="media/proof/student-tiktok.jpg" alt="Student's TikTok video analytics screenshot" loading="lazy"></button><figcaption>TikTok video analytics</figcaption></figure>
-      <figure class="shot reveal"><button type="button" data-cap="A message shared by the creator"><img src="media/proof/student-message-2.jpg" alt="WhatsApp message shared by the creator" loading="lazy"></button><figcaption>A message from a Student</figcaption></figure>
+    <div class="bento">
+      <div class="brow">
+        <figure class="shot reveal" data-k="m1" style="--r:0.929;--pos:50% 50%"><button type="button" data-cap="A student's first-week message. She says she bought the creator's micro drama course as well as the Claude skill."><img src="media/proof/student-message-1.jpg" alt="Student's WhatsApp message about her first week" loading="lazy"></button><figcaption>A student's first-week message</figcaption></figure>
+        <figure class="shot reveal" data-k="yt2" style="--r:0.979;--pos:50% 0%"><button type="button" data-cap="A student's YouTube earnings screen, shared by the creator"><img src="media/proof/student-youtube-2.jpg" alt="Student's YouTube earnings screenshot" loading="lazy"></button><figcaption>YouTube earnings screen</figcaption></figure>
+        <figure class="shot reveal" data-k="yt1" style="--r:0.639;--pos:50% 0%"><button type="button" data-cap="A student's YouTube earnings screen, shared by the creator"><img src="media/proof/student-youtube-1.jpg" alt="Another student's YouTube earnings screenshot" loading="lazy"></button><figcaption>YouTube earnings screen</figcaption></figure>
+        <figure class="shot reveal" data-k="tt" style="--r:0.639;--pos:50% 55%"><button type="button" data-cap="TikTok analytics for one student video, shared by the creator"><img src="media/proof/student-tiktok.jpg" alt="Student's TikTok video analytics screenshot" loading="lazy"></button><figcaption>TikTok video analytics</figcaption></figure>
+      </div>
+      <div class="brow">
+        <figure class="shot reveal" data-k="sm" style="--r:2.053;--pos:50% 50%"><button type="button" data-cap="A message from another student: her AI dramas are getting better since she added the Claude skill"><img src="media/proof/student-msg.jpg" alt="Student's WhatsApp message about her AI dramas improving" loading="lazy"></button><figcaption>A message from another of my Student</figcaption></figure>
+        <figure class="shot reveal" data-k="m2" style="--r:2.141;--pos:50% 50%"><button type="button" data-cap="A message shared by the creator"><img src="media/proof/student-message-2.jpg" alt="WhatsApp message from a student" loading="lazy"></button><figcaption>A message from a Student</figcaption></figure>
+      </div>
     </div>
 
     <!-- <p class="fine reveal">Tap any screenshot to enlarge it. These screenshots were shared by the creator and her students and have not been independently verified. Individual results vary, and nothing here is a promise of views, followers or income.</p> -->
@@ -246,7 +254,7 @@
         <li>Beginner walkthrough included</li>
       </ul>
       <a class="btn btn-lg btn-block js-cta" data-where="offer" href="#"><span>Go to the official checkout</span><i class="arrow" aria-hidden="true">&rarr;</i></a>
-      <a class="btn btn-ghost btn-lg btn-block wa" id="waBtn" href="#" hidden>Questions? Chat with me on WhatsApp</a>
+      <a class="btn btn-ghost btn-lg btn-block wa" id="waBtn" href="#" hidden>Chat with me on WhatsApp</a>
       <p class="fine">You'll complete your purchase on the creator's Nestuge page. Check the checkout for the current price, payment methods and refund terms before you pay.</p>
     </div>
   </div>
